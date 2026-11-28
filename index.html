@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DCL-Student Registration Form</title>
+<link rel="icon" type="image" href="favicon.png">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            padding: 40px 20px;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(
+                135deg,
+                #667eea,
+                #764ba2
+            );
+            min-height: 100vh;
+        }
+        .form-container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .description {
+            text-align: center;
+            color: #777;
+            margin-bottom: 30px;
+        }
+        fieldset {
+            border: 2px solid #667eea;
+            border-radius: 15px;
+            padding: 30px 25px 20px;
+            margin-bottom: 25px;
+            background: #fafbff;
+            position: relative;
+        }
+        legend {
+            padding: 8px 20px;
+            background: linear-gradient(
+                135deg,
+                #667eea,
+                #764ba2
+            );
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 25px;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 13px 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            outline: none;
+            transition: 0.3s;
+        }
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.12);
+        }
+        textarea {
+            height: 120px;
+            resize: vertical;
+        }
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .radio-group,
+        .checkbox-group {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+        .radio-option,
+        .checkbox-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .radio-option input,
+        .checkbox-option input {
+            width: auto;
+        }
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        button {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .submit-btn {
+            background: linear-gradient(
+                135deg,
+                #667eea,
+                #764ba2
+            );
+            color: white;
+        }
+        .reset-btn {
+            background: #eeeeee;
+            color: #333;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        @media (max-width: 650px) {
+            .form-container {
+                padding: 20px;
+            }
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+            .radio-group,
+            .checkbox-group {
+                flex-direction: column;
+                gap: 12px;
+            }
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>
+            <span>DCL - </span>STUDENT WORKSHOP
+        </h1>
+        <p class="description">
+            Please fill in all the required information.
+        </p>
+        <form id="registrationForm" action="FormSubitted.html" method="post">
+            <fieldset>
+                <legend>
+                    👤 Personal Information
+                </legend>
+                <div class="two-column">
+                    <div class="form-group">
+                        <label for="firstName">
+                            First Name
+                        </label>
+                        <input
+                            type="text"
+                            id="firstName"
+                            name="firstName"
+                            placeholder="Enter first name"
+                            required
+                        >
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">
+                            Last Name
+                        </label>
+                        <input
+                            type="text"
+                            id="lastName"
+                            name="lastName"
+                            placeholder="Enter last name"
+                            required
+                        >
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="email">
+                        Email Address
+                    </label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="example@gmail.com"
+                        required
+                    >
+                </div>
+                <div class="form-group">
+                    <label for="phone">
+                        Phone Number
+                    </label>
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        placeholder="+91 9876543210"
+                        maxlength="10"         <!-- Added maxlength attribute to limit input Size of mobile  number to 10 digits -->
+                    >
+                </div>
+            </fieldset>
+            <fieldset>
+                <legend>
+                    🎓 Education Details
+                </legend>
+                <div class="two-column">
+                    <div class="form-group">
+                        <label for="qualification">
+                            Qualification
+                        </label>
+                        <select
+                            id="qualification"
+                            name="qualification"
+                        >
+                            <option value="">
+                                Select Qualification
+                            </option>
+                            <option value="btech">
+                                B.Tech
+                            </option>
+                            <option value="degree">
+                                Degree
+                            </option>
+                            <option value="mtech">
+                                M.Tech
+                            </option>
+                            <option value="mba">
+                                MBA
+                            </option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="branch">
+                            Branch
+                        </label>
+                        <input
+                            type="text"
+                            id="branch"
+                            name="branch"
+                            placeholder="Example: CSE / ECE"
+                        >
+                    </div>
+                </div>
+            </fieldset>
+            <fieldset>
+                <legend>
+                    💻 Skills
+                </legend>
+                <div class="checkbox-group">
+
+                    <div class="checkbox-option">
+
+                        <input
+                            type="checkbox"
+                            id="html"
+                            name="skills"
+                            value="HTML"
+                        >
+
+                        <label for="html">
+                            HTML
+                        </label>
+
+                    </div>
+
+                    <div class="checkbox-option">
+
+                        <input
+                            type="checkbox"
+                            id="css"
+                            name="skills"
+                            value="CSS"
+                        >
+
+                        <label for="css">
+                            CSS
+                        </label>
+
+                    </div>
+
+                    <div class="checkbox-option">
+
+                        <input
+                            type="checkbox"
+                            id="javascript"
+                            name="skills"
+                            value="JavaScript"
+                        >
+
+                        <label for="javascript">
+                            JavaScript
+                        </label>
+
+                    </div>
+
+                    <div class="checkbox-option">
+
+                        <input
+                            type="checkbox"
+                            id="python"
+                            name="skills"
+                            value="Python"
+                        >
+
+                        <label for="python">
+                            Python
+                        </label>
+
+                    </div>
+
+                </div>
+
+            </fieldset>
+
+            <fieldset>
+
+                <legend>
+                    ⚧ Gender
+                </legend>
+
+                <div class="radio-group">
+
+                    <div class="radio-option">
+
+                        <input
+                            type="radio"
+                            id="male"
+                            name="gender"
+                            value="male"
+                        >
+
+                        <label for="male">
+                            Male
+                        </label>
+
+                    </div>
+
+                    <div class="radio-option">
+
+                        <input
+                            type="radio"
+                            id="female"
+                            name="gender"
+                            value="female"
+                        >
+
+                        <label for="female">
+                            Female
+                        </label>
+
+                    </div>
+
+                    <div class="radio-option">
+
+                        <input
+                            type="radio"
+                            id="other"
+                            name="gender"
+                            value="other"
+                        >
+
+                        <label for="other">
+                            Other
+                        </label>
+
+                    </div>
+
+                </div>
+
+            </fieldset>
+
+            <fieldset>
+
+                <legend>
+                    📞 Contact Information
+                </legend>
+
+                <div class="form-group">
+
+                    <label for="address">
+                        Address
+                    </label>
+
+                    <textarea
+                        id="address"
+                        name="address"
+                        placeholder="Enter your complete address"
+                    ></textarea>
+
+                </div>
+
+                <div class="two-column">
+
+                    <div class="form-group">
+
+                        <label for="city">
+                            City
+                        </label>
+
+                        <input
+                            type="text"
+                            id="city"
+                            name="city"
+                            placeholder="Enter city"
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="pincode">
+                            PIN Code
+                        </label>
+
+                        <input type="text"
+                               id="pincode"
+                               name="pincode"
+                               inputmode="numeric"
+                               pattern="[0-9]{6}"
+                               maxlength="6"
+                               required>
+
+                    </div>
+
+                </div>
+
+            </fieldset>
+
+            <fieldset>
+
+                <legend>
+                    📎 Additional Information
+                </legend>
+
+                <div class="form-group">
+
+                    <label for="dob">
+                        Date of Birth
+                    </label>
+
+                    <input
+                        type="date"
+                        id="dob"
+                        name="dob"
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="resume">
+                        Upload Resume
+                    </label>
+
+                    <input
+                        type="file"
+                        id="resume"
+                        name="resume"
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="color">
+                        Favorite Color
+                    </label>
+
+                    <input
+                        type="color"
+                        id="color"
+                        name="color"
+                        value="#667eea"
+                    >
+
+                </div>
+
+            </fieldset>
+
+            <fieldset>
+
+                <legend>
+                    💬 Message
+                </legend>
+
+                <div class="form-group">
+
+                    <label for="message">
+                        Your Message
+                    </label>
+
+                    <textarea
+                        id="message"
+                        name="message"
+                        placeholder="Write your message here..."
+                    ></textarea>
+
+                </div>
+
+            </fieldset>
+
+            <div class="button-group">
+
+                <button
+                    type="submit"
+                    class="submit-btn"
+                >
+                    🚀 Submit Form
+                </button>
+
+                <button
+                    type="reset"
+                    class="reset-btn"
+                >
+                    🔄 Reset Form
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+  <hr>
+  <br>
+  <marquee behavior="scroll" direction="left" scrollamount="10" style="color: red; font-size: 20px;background-color: yellow; padding: 10px; border: 5px solid #ccc; border-radius: 5px;">
+    <u><strong>Note:</strong> Please ensure that all the information provided is accurate and complete before submitting the form.</u>
+  </marquee>
+</body>
+<script>
+    alert("Dear candidates, Fill up your form carefully and make sure that your detail be correct.");
+
+    document.getElementById("registrationForm").addEventListener("submit", function (event) {
+        event.preventDefault();
+        try {
+            sessionStorage.setItem("candidateName", document.getElementById("firstName").value.trim());
+        } catch (error) {}
+        window.location.href = "FormSubitted.html";
+    });
+</script>
+
+</html>

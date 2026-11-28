@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You - DCL Student Workshop</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <style>
+        :root {
+            --ink: #2a2350;
+            --muted: #62608a;
+            --violet: #667eea;
+            --plum: #764ba2;
+            --flame: #e0442b;
+            --gold: #ffb400;
+            --mint: #1fa971;
+            --paper: #ffffff;
+            --tint: #f5f3ff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: clamp(16px, 5vw, 48px);
+            font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+            color: var(--ink);
+            background: linear-gradient(135deg, var(--violet), var(--plum));
+        }
+
+        .card {
+            width: 100%;
+            max-width: 600px;
+            background: var(--paper);
+            border-radius: 24px;
+            padding: clamp(28px, 6vw, 52px) clamp(20px, 6vw, 48px);
+            text-align: center;
+            box-shadow: 0 24px 60px rgba(30, 20, 80, 0.3);
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: var(--ink);
+        }
+
+        .brand img {
+            width: 38px;
+            height: auto;
+            display: block;
+        }
+
+        .check {
+            width: clamp(96px, 26vw, 128px);
+            height: clamp(96px, 26vw, 128px);
+            margin: clamp(22px, 5vw, 32px) auto 0;
+            display: block;
+            overflow: visible;
+        }
+
+        .check .halo {
+            fill: #e6f7ef;
+            transform-origin: center;
+            animation: halo 0.6s ease-out both;
+        }
+
+        .check .ring {
+            fill: none;
+            stroke: var(--mint);
+            stroke-width: 5;
+            stroke-linecap: round;
+            stroke-dasharray: 302;
+            stroke-dashoffset: 302;
+            transform: rotate(-90deg);
+            transform-origin: center;
+            animation: draw 0.7s 0.15s ease-out forwards;
+        }
+
+        .check .tick {
+            fill: none;
+            stroke: var(--mint);
+            stroke-width: 7;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: 60;
+            stroke-dashoffset: 60;
+            animation: draw 0.45s 0.75s ease-out forwards;
+        }
+
+        @keyframes draw {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        @keyframes halo {
+            from {
+                transform: scale(0.6);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        h1 {
+            margin: clamp(20px, 5vw, 28px) 0 0;
+            font-size: clamp(1.75rem, 6.2vw, 2.6rem);
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            overflow-wrap: anywhere;
+        }
+
+        .lead {
+            margin: 14px auto 0;
+            max-width: 44ch;
+            font-size: clamp(1rem, 3.6vw, 1.15rem);
+            line-height: 1.6;
+            color: var(--muted);
+        }
+
+        .next {
+            margin: clamp(24px, 5vw, 34px) 0 0;
+            padding: clamp(16px, 4vw, 22px);
+            background: var(--tint);
+            border-radius: 16px;
+            border-left: 5px solid var(--flame);
+            text-align: left;
+        }
+
+        .next h2 {
+            margin: 0 0 12px;
+            font-size: 1.05rem;
+        }
+
+        .next ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .next li {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            padding: 7px 0;
+            line-height: 1.5;
+            color: var(--ink);
+        }
+
+        .next li::before {
+            content: "";
+            flex: none;
+            width: 10px;
+            height: 10px;
+            margin-top: 0.5em;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--flame), var(--gold));
+        }
+
+        .actions {
+            margin-top: clamp(24px, 5vw, 32px);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            border-radius: 999px;
+            font-size: 1rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .btn-primary {
+            color: #fff;
+            background: linear-gradient(135deg, var(--violet), var(--plum));
+            box-shadow: 0 8px 20px rgba(118, 75, 162, 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 26px rgba(118, 75, 162, 0.45);
+        }
+
+        .btn:focus-visible {
+            outline: 3px solid var(--gold);
+            outline-offset: 3px;
+        }
+
+        .footnote {
+            margin: clamp(22px, 5vw, 30px) 0 0;
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
+        body {
+            flex-direction: column;
+            gap: clamp(16px, 4vw, 24px);
+        }
+
+        .credit {
+            width: 100%;
+            max-width: 600px;
+            text-align: center;
+            color: #fff;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .credit strong {
+            font-weight: 700;
+        }
+
+        .credit a {
+             background: linear-gradient(135deg, #25D366, #128C7E);
+  color: white;
+  padding: 12px 28px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+  box-shadow: 0 4px 10px rgba(37,211,102,0.4);
+  background:#25D366; color:#fff; padding:10px 20px; border-radius:8px; text-decoration:none; font-weight:600; display:inline-block; font-family:Arial;
+  border: 5px solid white;
+        }
+
+        .credit a:hover {
+            transform: translateY(-5px);
+        }
+
+        .credit a:focus-visible {
+            outline: 3px solid var(--gold);
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                border-radius: 20px;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .check .halo,
+            .check .ring,
+            .check .tick {
+                animation: none;
+                stroke-dashoffset: 0;
+            }
+
+            .btn {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="card">
+        <div class="brand">
+            <img src="favicon.png" alt="DCL logo">
+            DCL Student Workshop
+        </div>
+
+        <svg class="check" viewBox="0 0 120 120" role="img" aria-label="Form submitted successfully">
+            <circle class="halo" cx="60" cy="60" r="56"></circle>
+            <circle class="ring" cx="60" cy="60" r="48"></circle>
+            <path class="tick" d="M38 62 L54 77 L83 46"></path>
+        </svg>
+
+        <h1 id="heading">Thank you, candidate!</h1>
+
+        <p class="lead">
+            Thank you for filling in the form. Your registration for the
+            DCL Student Workshop has been submitted successfully.
+        </p>
+
+        <section class="next" aria-labelledby="nextTitle">
+            <h2 id="nextTitle">What happens next</h2>
+            <ul>
+                <li>Our team will go through the details you submitted.</li>
+                <li>We will contact you soon on the email or phone number you gave us.</li>
+                <li>Keep your phone nearby and check your inbox, including spam.</li>
+            </ul>
+        </section>
+
+        <div class="actions">
+            <a class="btn btn-primary" href="index.html">Back to the form</a>
+        </div>
+
+        <p class="footnote">
+            Filled in something wrong? Submit the form again with the correct details.
+        </p>
+    </main>
+
+    <footer class="credit">
+        Designed by <strong>KoriviYaswanth</strong><br>
+        DM on WhatsApp for an experience like this<br><br>
+        <a href="https://wa.me/918125807927?text=Hi%20Yaswanth%2C%20I%20saw%20your%20work%20and%20I%27d%20like%20a%20website%20like%20this." target="_blank" rel="noopener">WhatsApp</a>
+   
+        <hr>
+  <br>
+  <marquee behavior="scroll" direction="left" scrollamount="10" style="color: red; font-size: 20px;background-color: yellow; padding: 10px; border: 5px solid #ccc; border-radius: 5px;">
+    <u><strong>Note:</strong> Please ensure that all the information provided is accurate and complete before submitting the form.</u>
+  </marquee>
+    </footer>
+
+    <script>
+        try {
+            var name = sessionStorage.getItem("candidateName");
+            if (name) {
+                document.getElementById("heading").textContent = "Thank you, " + name + "!";
+            }
+        } catch (error) {}
+    </script>
+</body>
+</html>
